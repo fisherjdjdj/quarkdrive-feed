@@ -27,16 +27,20 @@ password, and mount the share at `http://<router>:5344/`.
 
 ## Security note
 
-The service listens on `0.0.0.0` with HTTP basic auth. **Always set a password** — an
-empty password leaves the share open to your whole LAN (and to Tailscale, if enabled).
+WebDAV here is plain HTTP with basic auth, so the password is the only thing standing
+between the network and your Quark drive. **With no password set the service binds to
+`127.0.0.1` only**, so nothing outside the router can reach it — the panel shows a
+warning until you set one. Once a password is set it listens on `0.0.0.0`; use it over
+Tailscale (or a TLS proxy) if you care about the password crossing your LAN in clear
+text.
 
 ## Layout
 
 | file | what |
 |---|---|
 | `packages.adb` | signed repository index |
-| `quarkdrive-webdav-<ver>-r1.apk` | backend (Rust, static musl, aarch64) |
-| `luci-app-quarkdrive-<ver>-r1.apk` | LuCI panel |
+| `quarkdrive-webdav-<ver>-r<n>.apk` | backend (Rust, static musl, aarch64) |
+| `luci-app-quarkdrive-<ver>-r<n>.apk` | LuCI panel |
 | `quarkdrive.rsa.pub` | the key that signed both packages and the index |
 
 Source of truth for these builds: the `quarkdrive-openwrt` project on this machine.
