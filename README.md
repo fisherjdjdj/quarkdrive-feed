@@ -30,9 +30,11 @@ password, and mount the share at `http://<router>:5344/`.
 WebDAV here is plain HTTP with basic auth, so the password is the only thing standing
 between the network and your Quark drive. **With no password set the service binds to
 `127.0.0.1` only**, so nothing outside the router can reach it — the panel shows a
-warning until you set one. Once a password is set it listens on `0.0.0.0`; use it over
-Tailscale (or a TLS proxy) if you care about the password crossing your LAN in clear
-text.
+warning until you set one. Once a password is set it listens on `0.0.0.0`.
+
+Set **Listen on** to `Tailscale only` in the panel if you want the share reachable
+exclusively over the tailnet — then the plain-HTTP password never crosses your LAN.
+`Every interface` forces `0.0.0.0` even without a password (not recommended).
 
 ## Layout
 
